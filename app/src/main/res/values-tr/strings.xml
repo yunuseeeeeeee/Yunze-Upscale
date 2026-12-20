@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pick_photos">Fotoğraf seç</string>
+    <string name="start">Netleştir</string>
+    <string name="cancel">İptal</string>
+    <string name="empty_hint">Netleştirmek istediğin fotoğrafları seç.</string>
+    <string name="saved_hint">Sonuçlar Pictures/Yunze Upscale klasörüne kaydedilir. İşlem sürerken uygulamayı açık tut.</string>
+
+    <string name="model_auto">Otomatik</string>
+    <string name="model_photo">Fotoğraf (x4)</string>
+    <string name="model_anime">Anime ve çizim (x4)</string>
+    <string name="model_fast_x4">Hızlı (x4)</string>
+    <string name="model_fast_x3">Hızlı (x3)</string>
+    <string name="model_fast_x2">Hızlı (x2)</string>
+
+    <string name="status_waiting">Sırada</string>
+    <string name="status_working">İşleniyor… %1$d%%</string>
+    <string name="status_done">Galeriye kaydedildi</string>
+    <string name="status_failed">Başarısız</string>
+    <string name="status_cancelled">İptal edildi</string>
+</resources>

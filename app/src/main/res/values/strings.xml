@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yunze Upscale</string>
+
+    <string name="pick_photos">Select photos</string>
+    <string name="start">Upscale</string>
+    <string name="cancel">Cancel</string>
+    <string name="empty_hint">Select the photos you want to upscale.</string>
+    <string name="saved_hint">Results are saved to Pictures/Yunze Upscale. Keep the app open while it works.</string>
+
+    <string name="model_auto">Auto</string>
+    <string name="model_photo">Photo (x4)</string>
+    <string name="model_anime">Anime and drawings (x4)</string>
+    <string name="model_fast_x4">Fast (x4)</string>
+    <string name="model_fast_x3">Fast (x3)</string>
+    <string name="model_fast_x2">Fast (x2)</string>
+
+    <string name="status_waiting">Waiting</string>
+    <string name="status_working">Working… %1$d%%</string>
+    <string name="status_done">Saved to gallery</string>
+    <string name="status_failed">Failed</string>
+    <string name="status_cancelled">Cancelled</string>
+
+    <color name="ic_launcher_background">#0F766E</color>
+</resources>
