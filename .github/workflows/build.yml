@@ -1,0 +1,64 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack project archive
+        run: |
+          if [ -f project.zip ]; then
+            unzip -o -q project.zip
+            rm project.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Add project files"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+
+      - name: Fetch NCNN
+        run: |
+          curl -fL -o ncnn.zip https://github.com/Tencent/ncnn/releases/download/20260113/ncnn-20260113-android-vulkan.zip
+          unzip -q ncnn.zip -d ncnn_tmp
+          mkdir -p app/src/main/cpp/ncnn
+          cp -r ncnn_tmp/ncnn-20260113-android-vulkan/arm64-v8a app/src/main/cpp/ncnn/
+
+      - name: Fetch models
+        run: |
+          curl -fL -o models.zip https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip
+          unzip -q models.zip 'models/*' -d models_tmp
+          mkdir -p app/src/main/assets/models
+          cp models_tmp/models/* app/src/main/assets/models/
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build
+        run: gradle :app:assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yunze-upscale-apk
+          path: app/build/outputs/apk/debug/*.apk
