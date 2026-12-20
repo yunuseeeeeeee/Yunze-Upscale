@@ -81,7 +81,7 @@ class MainActivity : ComponentActivity() {
 private fun MainScreen(vm: UpscaleViewModel) {
     val picker = rememberLauncherForActivityResult(
         ActivityResultContracts.PickMultipleVisualMedia(30),
-    ) { uris -> vm.setPhotos(uris) }
+    ) { uris -> vm.selectPhotos(uris) }
 
     val view = LocalView.current
     DisposableEffect(vm.running) {

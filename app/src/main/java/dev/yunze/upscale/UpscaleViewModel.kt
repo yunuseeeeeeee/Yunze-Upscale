@@ -41,7 +41,7 @@ class UpscaleViewModel(application: Application) : AndroidViewModel(application)
 
     private val app: Application get() = getApplication()
 
-    fun setPhotos(uris: List<Uri>) {
+    fun selectPhotos(uris: List<Uri>) {
         if (!running) photos = uris.map { Photo(it) }
     }
 
